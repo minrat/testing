@@ -1,0 +1,15 @@
+name: Get-Image-Netbox
+on: workflow_dispatch
+jobs:
+  download_image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Image
+        run: |
+          docker pull docker.io/netboxcommunity/netbox:v4.7-5.1.2
+          docker save -o netbox.tar docker.io/netboxcommunity/netbox:v4.7-5.1.2
+      - name: Upload to Page
+        uses: actions/upload-artifact@v4
+        with:
+          name: netbox-image
+          path: netbox.tar
