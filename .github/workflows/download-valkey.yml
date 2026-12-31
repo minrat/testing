@@ -1,0 +1,15 @@
+name: Get-Image-valkey
+on: workflow_dispatch
+jobs:
+  download_image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Image
+        run: |
+          docker pull docker.io/valkey/valkey:9.1-alpine
+          docker save -o valkey.tar docker.io/valkey/valkey:9.1-alpine
+      - name: Upload to Page
+        uses: actions/upload-artifact@v4
+        with:
+          name: valkey-image
+          path: valkey.tar
